@@ -77,5 +77,6 @@ startup_timing.log
 build/
 CMakeUserPresets.json
 
-
-
+# アセットの GUID → パス表。.meta から Editor の起動時に再生成される派生物
+# (git 管理外の Particle アセットの有無で差分が出続けるため追跡しない。設計書/ゲーム分離設計.md §15.3)
+Game/Assets/AssetManifest.json
