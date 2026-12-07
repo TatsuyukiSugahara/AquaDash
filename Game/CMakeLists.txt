@@ -259,11 +259,11 @@ if(APPLE)
 			"-DAQ_PKG_BUNDLE_DIR=$<TARGET_BUNDLE_DIR:Game>"
 			"-DAQ_PKG_EXECUTABLE=$<TARGET_FILE:Game>"
 			"-DAQ_PKG_ASSETS_DIR=${CMAKE_CURRENT_SOURCE_DIR}/Assets"
-			"-DAQ_PKG_ENGINE_ASSETS_DIR=${CMAKE_SOURCE_DIR}/aqEngine/Assets"
+			"-DAQ_PKG_ENGINE_ASSETS_DIR=${AQ_ENGINE_DIR}/aqEngine/Assets"
 			"-DAQ_PKG_GRAPHICS_API=${AQ_GRAPHICS_API}"
 			"-DAQ_PKG_PLATFORM=${AQ_PKG_PLATFORM}"
 			"-DAQ_PKG_VULKAN_SDK=${AQ_VULKAN_SDK}"
-			-P "${CMAKE_SOURCE_DIR}/Tools/PackageApp/package_app.cmake"
+			-P "${AQ_ENGINE_DIR}/Tools/PackageApp/package_app.cmake"
 		VERBATIM
 		COMMENT "Game.app へ Assets(と Vulkan ランタイム)を同梱"
 	)
@@ -288,10 +288,10 @@ if(APPLE)
 				"-DAQ_PKG_BUNDLE_DIR=$<TARGET_BUNDLE_DIR:Game>"
 				"-DAQ_PKG_EXECUTABLE=$<TARGET_FILE:Game>"
 				"-DAQ_PKG_ASSETS_DIR=${CMAKE_CURRENT_SOURCE_DIR}/Assets"
-				"-DAQ_PKG_ENGINE_ASSETS_DIR=${CMAKE_SOURCE_DIR}/aqEngine/Assets"
+				"-DAQ_PKG_ENGINE_ASSETS_DIR=${AQ_ENGINE_DIR}/aqEngine/Assets"
 				"-DAQ_PKG_GRAPHICS_API=${AQ_GRAPHICS_API}"
 				"-DAQ_PKG_PLATFORM=iOS"
-				-P "${CMAKE_SOURCE_DIR}/Tools/PackageApp/package_app.cmake"
+				-P "${AQ_ENGINE_DIR}/Tools/PackageApp/package_app.cmake"
 			VERBATIM
 			COMMENT "Game.app へ Assets を同梱(署名の前)"
 		)

@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "GameModule.h"
 #include "GameFlow.h"
-#include "MagicDungeon/MagicDungeonModule.h"
+#include "Platform/Common/DebugOutput.h"
 #include "Rendering/Pipeline/PipelineBuilder.h"
 #include "Rendering/Pipeline/Passes/GBufferPass.h"
 #include "Rendering/Pipeline/Passes/DeferredLightingPass.h"
@@ -341,16 +341,13 @@ namespace app
 
 	void RegisterAppModules(aq::AppModuleRegistry& registry)
 	{
+		// アプリ名(保存先フォルダ名・logcat タグ)。保存先が決まる前に設定する(Editor もここを通る)
+		aq::SetAppName("AquaDash");
+
 		// 名前は GameModule::GetName と揃える(起動引数 -app= と照合する)
 		registry.Register("AquaDash", []
 			{
 				return std::make_unique<GameModule>();
-			});
-
-		// AquaDash の後ろに足す(引数なしの起動は登録順の先頭 = AquaDash のまま)
-		registry.Register("MagicDungeon", []
-			{
-				return std::make_unique<md::MagicDungeonModule>();
 			});
 	}
 }
